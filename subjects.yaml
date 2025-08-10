@@ -1,0 +1,115 @@
+# ---------------------------------------------------------------------------
+# Subject Definitions for the Focus Tracker
+#
+# - The tracker checks the active application and window title.
+# - It uses the 'patterns' below (as case-insensitive regex) to find a match.
+# - The FIRST subject that matches wins, so order is important!
+# ---------------------------------------------------------------------------
+
+subjects:
+  # -- PRODUCTIVE SUBJECTS --
+
+  - name: "Programming"
+    patterns:
+      # IDEs and Code Editors (matches the application name)
+      - "Visual Studio Code"
+      - "PyCharm"          # <-- Confirmed
+      - "IntelliJ"         # <-- Confirmed
+      - "Sublime Text"
+      - "Code.exe"
+      - "nvim"
+      - "vim"
+
+      # Developer Websites & Tools (matches the window title)
+      - "Stack Overflow"
+      - "GitHub"
+      - "GitLab"
+      - "Jira"
+
+      # Terminal applications
+      - "Terminal"
+      - "iTerm"
+      - "Command Prompt"
+      - "PowerShell"
+
+      # Matches file extensions in window titles
+      - \.py
+      - \.js
+      - \.html
+      - \.css
+      - \.go
+      - \.rs
+
+  - name: "Study"
+    patterns:
+      - "AI Studio"        # <-- ADDED for your AI work in Chrome/browsers
+
+  - name: "Writing & Notes"
+    patterns:
+      # Note-taking and writing apps
+      - "Obsidian"
+      - "Notion"
+      - "Microsoft Word"
+      - "Google Docs"
+      - "Typora"
+      - "Overleaf"
+
+  - name: "Research & Reading"
+    patterns:
+      # Research and documentation sites
+      - "Wikipedia"
+      - "MDN Web Docs"
+      - "dev.to"
+      - "docs.python.org"
+      - "arXiv"
+      - "JSTOR"
+
+      # Generic keywords
+      - "documentation"
+      - "research"
+
+  - name: "Learning"
+    patterns:
+      # Specific learning platforms
+      - "Udemy"
+      - "Coursera"
+      - "freeCodeCamp"
+      - "LinkedIn Learning"
+
+      # Catches YouTube videos that are likely tutorials
+      - "YouTube.*(tutorial|lecture|course|lesson)"
+
+  - name: "Communication"
+    patterns:
+      # Email and messaging apps/websites
+      - "Outlook"
+      - "Gmail"
+      - "Slack"
+      - "Microsoft Teams"
+      - "Discord"
+
+  # -- DISTRACTION SUBJECTS --
+  # This broad category should be near the end to catch things
+  # that don't match the more specific rules above.
+
+  - name: "Distraction"
+    patterns:
+      # Social Media
+      - "Facebook"
+      - "Twitter"
+      - "Instagram"
+      - "Reddit"
+
+      # Video & Music Streaming
+      - "YouTube" # General YouTube, if not matched by "Learning" rule
+      - "Netflix"
+      - "Spotify"
+      - "Twitch"
+      - "Hulu"
+      - "Prime Video"
+
+      # News Sites
+      - "BBC News"
+      - "The New York Times"
+      - "CNN"
+      - "The Guardian"
